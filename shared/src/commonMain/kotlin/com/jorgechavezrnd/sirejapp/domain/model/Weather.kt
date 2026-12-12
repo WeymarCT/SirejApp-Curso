@@ -9,7 +9,18 @@ data class WeatherLocation(
     val longitude: Double,
 ) {
     companion object {
-        val Cochabamba = WeatherLocation(name = "Cochabamba", latitude = -17.3895, longitude = -66.1568)
+        val Cochabamba = WeatherLocation(
+            name = "Cochabamba",
+            latitude = -17.3895,
+            longitude = -66.1568
+        )
+
+        // Ubicación geográfica de Sucre, Chuquisaca.
+        val Sucre = WeatherLocation(
+            name = "Sucre",
+            latitude = -19.0196,
+            longitude = -65.2619
+        )
     }
 }
 

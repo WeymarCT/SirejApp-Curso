@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
  */
 class WeatherViewModel(
     private val repository: WeatherRepository,
-    private val location: WeatherLocation = WeatherLocation.Cochabamba,
+    private val location: WeatherLocation = WeatherLocation.Sucre,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<WeatherUiState>(WeatherUiState.Loading)
