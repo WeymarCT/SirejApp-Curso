@@ -37,6 +37,7 @@ class SqlDelightCaseRepository(database: SirejDatabase) : CaseRepository {
             queries.selectById(id).executeAsOneOrNull()?.toDomain()
         }
 
+    //SE INCORPORA juezAsignado
     override suspend fun insertCase(judicialCase: JudicialCase) {
         withContext(Dispatchers.IO) {
             queries.insertCase(
@@ -47,10 +48,12 @@ class SqlDelightCaseRepository(database: SirejDatabase) : CaseRepository {
                 status = judicialCase.status,
                 summary = judicialCase.summary,
                 lastUpdate = judicialCase.lastUpdate,
+                juezAsignado = judicialCase.juezAsignado,
             )
         }
     }
 
+    //se agrega juezAsignado en updateCase
     override suspend fun updateCase(judicialCase: JudicialCase) {
         withContext(Dispatchers.IO) {
             queries.updateCase(
@@ -60,6 +63,7 @@ class SqlDelightCaseRepository(database: SirejDatabase) : CaseRepository {
                 status = judicialCase.status,
                 summary = judicialCase.summary,
                 lastUpdate = judicialCase.lastUpdate,
+                juezAsignado = judicialCase.juezAsignado,
                 id = judicialCase.id,
             )
         }
@@ -79,6 +83,7 @@ class SqlDelightCaseRepository(database: SirejDatabase) : CaseRepository {
 }
 
 /** Maps a database row to the domain model. */
+/**Se agrega juezAsignado**/
 private fun JudicialCaseEntity.toDomain(): JudicialCase = JudicialCase(
     id = id,
     caseNumber = caseNumber,
@@ -87,4 +92,5 @@ private fun JudicialCaseEntity.toDomain(): JudicialCase = JudicialCase(
     status = status,
     summary = summary,
     lastUpdate = lastUpdate,
+    juezAsignado = juezAsignado,
 )

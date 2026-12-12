@@ -86,6 +86,16 @@ fun CaseCard(
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             )
+
+            //CAMPO AGREGADO JUEZ ASIGNADO
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "Juez asignado: ${judicialCase.juezAsignado}",
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+
             Spacer(Modifier.height(4.dp))
             Text(
                 text = judicialCase.court,

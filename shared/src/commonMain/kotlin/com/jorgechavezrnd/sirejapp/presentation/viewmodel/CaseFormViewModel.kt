@@ -57,6 +57,8 @@ class CaseFormViewModel(
                     isLoading = false,
                     caseNumber = judicialCase.caseNumber,
                     court = judicialCase.court,
+                    //Se agrego juez Asignado: permite mostrar el nombre del juez previamente almacenado
+                    juezAsignado = judicialCase.juezAsignado,
                     matter = judicialCase.matter,
                     status = judicialCase.status,
                     summary = judicialCase.summary,
@@ -73,6 +75,12 @@ class CaseFormViewModel(
 
     fun onCourtChange(value: String) {
         uiState = uiState.copy(court = value, courtError = null)
+    }
+
+    // se agrega función: actualiza el estado del formulario
+    // cada vez que el usuario escribe o modifica el nombre del juez
+    fun onJuezAsignadoChange(value: String) {
+        uiState = uiState.copy(juezAsignado = value)
     }
 
     fun onMatterChange(value: String) {
@@ -93,6 +101,10 @@ class CaseFormViewModel(
         val caseNumber = uiState.caseNumber.trim().uppercase()
         val court = uiState.court.trim()
         val summary = uiState.summary.trim()
+        //se agrega JuezAsignado: elimina espacios innecesarios al principio y al final
+        //establece un valor predeterminado cuando el campo está vacío
+        val juezAsignado = uiState.juezAsignado.trim()
+            .ifBlank { "Sin asignar" }
 
         val caseNumberError = if (caseNumber.isEmpty()) "El número de expediente es obligatorio" else null
         val courtError = if (court.isEmpty()) "El juzgado es obligatorio" else null
@@ -121,6 +133,8 @@ class CaseFormViewModel(
                     id = caseId ?: newCaseId(),
                     caseNumber = caseNumber,
                     court = court,
+                    //se agrega juezAsignado al objeto que sera guardado
+                    juezAsignado = juezAsignado,
                     matter = uiState.matter,
                     status = uiState.status,
                     summary = summary,

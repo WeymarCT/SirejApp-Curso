@@ -3,6 +3,7 @@ package com.jorgechavezrnd.sirejapp.domain.model
 /**
  * Judicial case registered in SIREJ.
  */
+//SE AGREGA EL ATRIBUTO JUEZASIGNADO
 data class JudicialCase(
     val id: String,
     val caseNumber: String,
@@ -11,6 +12,7 @@ data class JudicialCase(
     val status: String,
     val summary: String,
     val lastUpdate: String,
+    val juezAsignado: String = "Sin asignar",
 )
 
 /**

@@ -16,6 +16,8 @@ data class CaseFormUiState(
     val isSaving: Boolean = false,
     val caseNumber: String = "",
     val court: String = "",
+    // Nuevo campo para registrar el juez asignado.
+    val juezAsignado: String = "",
     val matter: String = CaseMatter.CIVIL,
     val status: String = CaseStatus.IN_PROGRESS,
     val summary: String = "",

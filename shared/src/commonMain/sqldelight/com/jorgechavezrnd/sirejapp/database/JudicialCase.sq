@@ -8,7 +8,9 @@ CREATE TABLE JudicialCaseEntity (
     matter TEXT NOT NULL,
     status TEXT NOT NULL,
     summary TEXT NOT NULL,
-    lastUpdate TEXT NOT NULL
+    lastUpdate TEXT NOT NULL,
+    --AGREGAMOS UNA COLUMNA JUEZASIGNADO
+    juezAsignado TEXT NOT NULL DEFAULT 'Sin asignar'
 );
 
 -- Sample data: inserted only once, when the database is created.
@@ -46,11 +48,16 @@ WHERE (
 )
 AND (:status IS NULL OR status = :status)
 ORDER BY rowid;
-
+--ACTUALIZAMOS LA CONSULTA INSERT, AGREGANDO EL VALOR JUEZASIGNADO
+--SE INCORPORA NUEVO CAMPO Y SU PARAMETRO
 insertCase:
-INSERT INTO JudicialCaseEntity (id, caseNumber, court, matter, status, summary, lastUpdate)
-VALUES (?, ?, ?, ?, ?, ?, ?);
+INSERT INTO JudicialCaseEntity (
+    id, caseNumber, court, matter,
+    status, summary, lastUpdate, juezAsignado
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
 
+--SE AGREGA EN UPDATE A JUEZASIGNADO PERMITIENDO ASI MODIFICAR EL CAMPO JUEZASIGNADO EN UN EXPEDIENTE
 updateCase:
 UPDATE JudicialCaseEntity
 SET caseNumber = :caseNumber,
@@ -58,7 +65,8 @@ SET caseNumber = :caseNumber,
     matter = :matter,
     status = :status,
     summary = :summary,
-    lastUpdate = :lastUpdate
+    lastUpdate = :lastUpdate,
+    juezAsignado = :juezAsignado
 WHERE id = :id;
 
 -- Counts the cases that use a case number (ignoring case), optionally excluding one id.

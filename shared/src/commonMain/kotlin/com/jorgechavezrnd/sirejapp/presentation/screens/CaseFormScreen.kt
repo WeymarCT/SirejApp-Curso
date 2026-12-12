@@ -67,6 +67,8 @@ fun CaseFormScreen(
         onBack = onBack,
         onCaseNumberChange = viewModel::onCaseNumberChange,
         onCourtChange = viewModel::onCourtChange,
+        //SE CONECTA LA FUNCION DEL VIEWMODEL
+        onJuezAsignadoChange = viewModel::onJuezAsignadoChange,
         onMatterChange = viewModel::onMatterChange,
         onStatusChange = viewModel::onStatusChange,
         onSummaryChange = viewModel::onSummaryChange,
@@ -86,6 +88,9 @@ fun CaseFormContent(
     onBack: () -> Unit,
     onCaseNumberChange: (String) -> Unit,
     onCourtChange: (String) -> Unit,
+
+    //SE DECLARA NUEVO PARAMETRO
+    onJuezAsignadoChange: (String) -> Unit,
     onMatterChange: (String) -> Unit,
     onStatusChange: (String) -> Unit,
     onSummaryChange: (String) -> Unit,
@@ -128,6 +133,9 @@ fun CaseFormContent(
                 uiState = uiState,
                 onCaseNumberChange = onCaseNumberChange,
                 onCourtChange = onCourtChange,
+
+                //SE TRANSFIERE EL NUEVO PARAMETRO
+                onJuezAsignadoChange = onJuezAsignadoChange,
                 onMatterChange = onMatterChange,
                 onStatusChange = onStatusChange,
                 onSummaryChange = onSummaryChange,
@@ -154,6 +162,9 @@ private fun FormFields(
     uiState: CaseFormUiState,
     onCaseNumberChange: (String) -> Unit,
     onCourtChange: (String) -> Unit,
+
+    //SE DECLARA EL NUEVO PARAMETRO EN LA FUNCION
+    onJuezAsignadoChange: (String) -> Unit,
     onMatterChange: (String) -> Unit,
     onStatusChange: (String) -> Unit,
     onSummaryChange: (String) -> Unit,
@@ -199,6 +210,20 @@ private fun FormFields(
             singleLine = true,
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.Sentences,
+                imeAction = ImeAction.Next,
+            ),
+        )
+
+        // Nuevo campo: juez asignado.
+        OutlinedTextField(
+            value = uiState.juezAsignado,
+            onValueChange = onJuezAsignadoChange,
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("Juez asignado") },
+            placeholder = { Text("Nombre del juez") },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.Words,
                 imeAction = ImeAction.Next,
             ),
         )
