@@ -1,31 +1,65 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# SirejApp - Kotlin Multiplatform
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+## Integrantes del grupo
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+- Inti Francisco Padilla Castro
+- Weymar Daygor Choque Taquichiri
+- Porfidia Maturano Trigo
+- Jorge Armando Postigo Barja
+- Joseline Díaz Jiménez
+- Carmen Verónica Rodríguez Vaca
 
-### Running the apps
+## 1. Descripción del proyecto
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+SirejApp es una aplicación desarrollada con Kotlin
+Multiplatform (KMP), orientada a la gestión de procesos
+judiciales, compatible con Android e iOS.
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+El proyecto utiliza una arquitectura limpia, separando
+las responsabilidades en las capas de dominio, datos
+y presentación.
 
-### Running tests
+## 2. Tecnologías utilizadas
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+- Kotlin Multiplatform (KMP).
+- Compose Multiplatform.
+- Material 3.
+- SQLDelight.
+- SQLite.
+- Koin.
+- Ktor Client.
+- Open-Meteo API.
+- Gradle.
+- Git y GitHub.
 
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
+## 3. Opción seleccionada
 
----
+### Opción 1: SQLDelight - Ampliación del modelo de datos
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+Se incorporó el campo `juezAsignado` al modelo de
+procesos judiciales, con la finalidad de identificar
+al juez asignado a cada proceso registrado.
+
+El campo es opcional y, cuando no se proporciona
+información, se establece el valor "Sin asignar".
+
+## 4. Archivos modificados
+
+| Archivo | Descripción de la modificación |
+|---|---|
+| JudicialCase.sq | Incorporación del campo en SQLite y actualización de INSERT y UPDATE. |
+| JudicialCase.kt | Ampliación del modelo de dominio. |
+| SqlDelightCaseRepository.kt | Registro, actualización y recuperación del nuevo campo. |
+| CaseFormUiState.kt | Incorporación del campo al estado del formulario. |
+| CaseFormViewModel.kt | Gestión del campo durante el registro y edición. |
+| CaseFormScreen.kt | Incorporación de un campo de texto mediante Material 3. |
+| CaseCard.kt | Visualización del juez asignado en el listado de procesos. |
+
+## 5. Funcionalidades implementadas
+
+- Registro del juez asignado a un proceso judicial.
+- Edición del juez asignado.
+- Visualización del juez en el listado principal.
+- Almacenamiento persistente en SQLite.
+- Asignación de un valor predeterminado cuando
+  el campo se encuentra vacío.
